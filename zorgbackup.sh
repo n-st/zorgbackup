@@ -168,7 +168,7 @@ do
         rc=0
         if [ $simulate -ge 1 ]
         then
-            printf 'pwd=%s\n' "$(pwd)"
+            printf 'cd "%s"\n' "$(pwd)"
             printf '%s\n' "borg create $borg_options ::$archive_name '.'"
         else
             # shellcheck disable=SC2086 # Intentional word splitting for options
