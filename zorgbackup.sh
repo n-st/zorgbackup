@@ -33,6 +33,7 @@ default_options="\
 # Parse arguments
 verbose=0
 dryrun=0
+simulate=0
 while :; do
     if [ $# -eq 0 ]
     then
