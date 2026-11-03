@@ -49,6 +49,9 @@ while :; do
         -n|--dry-run)
             dryrun=1
             ;;
+        -s|--simulate)
+            simulate=1
+            ;;
         --)              # End of all options.
             shift
             break
@@ -162,8 +165,14 @@ do
         export BORG_REPO BORG_PASSPHRASE
         # A bit of trickery to handle the return code despite `set -e`
         rc=0
-        # shellcheck disable=SC2086 # Intentional word splitting for options
-        borg create $borg_options "::$archive_name" '.' || rc=$?
+        if [ $simulate -ge 1 ]
+        then
+            printf 'pwd=%s\n' "$(pwd)"
+            printf '%s\n' "borg create $borg_options ::$archive_name '.'"
+        else
+            # shellcheck disable=SC2086 # Intentional word splitting for options
+            borg create $borg_options "::$archive_name" '.' || rc=$?
+        fi
 
         # Log borg return code:
         if [ $rc -ne 0 ]
